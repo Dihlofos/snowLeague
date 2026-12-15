@@ -20,10 +20,10 @@ const navigation = computed(() => {
 
 <template>
   <div class="page">
-    <Header :navigation="navigation" :ui="common.ui" />
+    <!-- <Header :navigation="navigation" :ui="common.ui" /> -->
     <slot />
-    <Footer :footer-data="common.footer" />
-    <CookieModal :ui="common.ui" />
+    <!-- <Footer :footer-data="common.footer" /> -->
+    <!-- <CookieModal :ui="common.ui" /> -->
   </div>
 </template>
 

@@ -9,6 +9,6 @@ const dummyData = computed(() => pageData.value.dummy)
 
 <template>
   <main>
-    <Dummy v-bind="dummyData" />
+    <DummySection v-bind="dummyData" />
   </main>
 </template>

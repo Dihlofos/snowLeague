@@ -51,3 +51,13 @@
     url("../fonts/GolosText-Medium.woff2") format("woff2"),
     url("../fonts/GolosText-Medium.woff") format("woff");
 }
+
+@font-face {
+  font-family: "Tektur";
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+  src: local("Tektur Bold"),
+    url("../fonts/Tektur-Bold.woff2") format("woff2"),
+    url("../fonts/Tektur-Bold.woff") format("woff");
+}

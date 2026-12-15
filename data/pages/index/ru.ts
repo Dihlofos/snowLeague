@@ -1,18 +1,24 @@
 export default {
   dummy: {
     title: 'Снежная лига',
-    date: '24 января 2027',
+    subtitle: 'Зимний спортивный фестиваль',
+    date: {
+      dayMonth: '24 января',
+      year: '2027',
+      datetime: '2027-01-24',
+    },
+    ageRating: '0+',
     logos: [
-      { src: '/images/logos/major.svg', alt: 'Проект Мэра Москвы', href: 'https://www.mos.ru/', width: 90, height: 44 },
-      { src: '/images/logos/winter.svg', alt: 'Зима в Москве', href: 'https://zima.mos.ru/', width: 111, height: 44 },
-      { src: '/images/logos/dep.svg', alt: 'Департамент спорта города Москвы', href: 'https://www.mos.ru/moskomsport/', width: 128, height: 44 },
-      { src: '/images/logos/mossport.svg', alt: 'Московский спорт', href: 'https://sport.mos.ru/', width: 146, height: 44 },
+      { src: '/images/logos/major-white.svg', alt: 'Проект Мэра Москвы', href: 'https://www.mos.ru/', width: 123, height: 60 },
+      { src: '/images/logos/winter-white.svg', alt: 'Зима в Москве', href: 'https://zima.mos.ru/', width: 127, height: 50 },
+      { src: '/images/logos/dep-white.svg', alt: 'Департамент спорта города Москвы', href: 'https://www.mos.ru/moskomsport/', width: 174, height: 60 },
+      { src: '/images/logos/mossport-white.svg', alt: 'Московский спорт', href: 'https://sport.mos.ru/', width: 166, height: 50 },
     ],
     entry: {
-      label: 'Вход бесплатный',
+      label: 'Бесплатно',
       address: ['Лужники'],
     },
-    description: 'Зимний спортивный фестиваль в Лужниках. Скоро здесь появится программа и подробности об активностях.',
+    description: 'Скоро на сайте появится больше информации, расписание и подробности по всем активностям. Следите за обновлениями — будет интересно!',
     portal: {
       lead: 'С другими событиями вы можете ознакомиться на портале',
       linkText: 'Московского спорта',
