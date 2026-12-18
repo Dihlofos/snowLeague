@@ -32,7 +32,7 @@ const props = defineProps({
   align-items: center;
   justify-content: center;
   gap: 0.8rem;
-  border-radius: 0.8rem;
+  border-radius: 8px;
   transition: all 150ms ease;
   &:disabled {
     opacity: 0.5;
@@ -68,7 +68,7 @@ const props = defineProps({
     font-style: normal;
     font-weight: 600;
     line-height: normal;
-    border-radius: 2rem;
+    border-radius: 20px;
     border: 0.2rem solid $blue-700;
     background: $blue-700;
     text-decoration: none;
@@ -85,7 +85,7 @@ const props = defineProps({
     }
     @media (max-width: $tablet) {
       border-width: 0.1rem;
-      border-radius: 0.6rem;
+      border-radius: 6px;
       font-size: 2.2rem;
       padding: 0.5rem 0.8rem;
     }
@@ -116,6 +116,12 @@ const props = defineProps({
   &--registration-light {
     background-color: $white;
     color: $blue-800;
+  }
+  &--registration-compact {
+    height: 3rem;
+    background-color: $white;
+    color: $festival-blue-500;
+    font-size: 1.4rem;
   }
 }
 </style>

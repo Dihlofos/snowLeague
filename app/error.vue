@@ -86,7 +86,7 @@ useHead(() => isNotFound.value ? {
   display: inline-block;
   padding: 0.8rem 1.6rem;
   border: 0.2rem solid $blue-500;
-  border-radius: 0.8rem;
+  border-radius: 8px;
   background: rgba($white, 0.3);
   color: inherit;
   font-size: 1.6rem;

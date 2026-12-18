@@ -77,7 +77,7 @@ const props = defineProps({
     display: inline-flex;
     align-items: center;
     min-width: 0;
-    border-radius: 0.4rem;
+    border-radius: 4px;
   }
 
   &__link:focus-visible {

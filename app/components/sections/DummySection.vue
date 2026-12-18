@@ -278,7 +278,7 @@ const props = defineProps({
 .dummy__logo-link {
   display: inline-flex;
   align-items: center;
-  border-radius: 0.4rem;
+  border-radius: 4px;
 
   &:focus-visible {
     outline: 0.2rem solid $white;

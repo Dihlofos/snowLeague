@@ -12,6 +12,8 @@ export default {
       { label: 'О событии', link: '#about-event', active: true },
       { label: 'Карта', link: '#map' },
       { label: 'Зоны и активности', link: '#zones' },
+      { label: 'Сцена', link: '#scene' },
+      { label: 'Звёздные гости', link: '#guests' },
       { label: 'Организаторы', link: '#organizers' },
       { label: 'Вопросы и ответы', link: '#faq' },
       { label: 'Контакты', link: '#contact' },

@@ -205,7 +205,7 @@ defineProps({
     flex: 0 0 4rem;
     align-items: center;
     justify-content: center;
-    border-radius: 2rem;
+    border-radius: 20px;
     background: rgba($white, 0.16);
   }
   &__document-label {

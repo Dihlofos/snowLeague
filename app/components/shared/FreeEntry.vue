@@ -25,7 +25,7 @@ const props = defineProps({
     align-items: center;
     justify-content: center;
     padding: 0 3.2rem;
-    border-radius: 10rem;
+    border-radius: 100px;
     background: $blue-700;
     color: $white;
     font-family: $finlandica-text;

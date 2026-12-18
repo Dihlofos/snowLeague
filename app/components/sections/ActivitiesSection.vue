@@ -78,7 +78,7 @@ const props = defineProps({
   isolation: isolate;
   overflow: hidden;
   min-height: 151.1rem;
-  padding-block: 8rem 18.4rem;
+  padding-block: 6.8rem 18.4rem;
   background-image: linear-gradient(187deg, $festival-blue-900 5.16%, $blue-800 100.22%);
   color: $white;
 
@@ -146,8 +146,6 @@ const props = defineProps({
     font-style: normal;
     font-weight: 700;
     line-height: 1.2;
-    text-box-trim: trim-both;
-    text-box-edge: cap alphabetic;
     text-transform: uppercase;
     white-space: pre-line;
 
@@ -161,7 +159,7 @@ const props = defineProps({
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: minmax(24.2rem, auto);
     gap: 2.4rem;
-    margin: 6.8rem 0 0;
+    margin: 5rem 0 0;
     padding: 0;
     list-style: none;
 
@@ -181,7 +179,7 @@ const props = defineProps({
     display: grid;
     grid-template-columns: minmax(0, 67fr) minmax(0, 48.6fr);
     gap: 4.4rem;
-    margin-top: 10.5rem;
+    margin-top: 9.5rem;
 
     @media (max-width: $tablet) {
       grid-template-columns: 1fr;
@@ -198,7 +196,7 @@ const props = defineProps({
     grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
     align-items: start;
     gap: 2.4rem;
-    margin: 4rem 0 0;
+    margin: 2.8rem 0 0;
     padding: 0;
     list-style: none;
   }

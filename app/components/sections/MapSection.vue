@@ -90,7 +90,7 @@ const props = defineProps({
   }
 
   &__address {
-    margin: 1.2rem 0 0;
+    margin: 2.2rem 0 0;
     color: $festival-blue-900;
     font-family: $finlandica-text;
     font-size: 1.6rem;

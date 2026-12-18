@@ -173,7 +173,7 @@ const props = defineProps({
     top: 2rem;
     left: 0;
     width: 4.2283rem;
-    border-radius: 0.8rem;
+    border-radius: 8px;
 
     @media (max-width: $tablet) {
       top: 1.2rem;

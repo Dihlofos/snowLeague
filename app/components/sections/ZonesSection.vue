@@ -48,7 +48,7 @@ const props = defineProps({
 
 <style lang="scss">
 .zones-section {
-  padding-block: 8rem 12rem;
+  padding-block: 7rem 12rem;
   background-color: $blue-800;
   color: $white;
 
@@ -62,14 +62,12 @@ const props = defineProps({
 
   &__title {
     text-align: center;
-    text-box-trim: trim-both;
-    text-box-edge: cap alphabetic;
   }
 
   &__cards {
     display: flex;
     gap: 2.4rem;
-    margin: 6.8rem 0 0;
+    margin: 5.8rem 0 0;
     padding: 0;
     list-style: none;
 
@@ -190,8 +188,6 @@ const props = defineProps({
     font-style: normal;
     font-weight: 700;
     line-height: 1.1;
-    text-box-trim: trim-both;
-    text-box-edge: cap alphabetic;
   }
 
   &__details {

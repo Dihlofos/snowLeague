@@ -179,42 +179,150 @@ export default {
     ],
     foodZoneTitle: 'Зона гастрономии',
   },
+  scene: {
+    title: 'Сцена',
+    registrationLabel: 'Регистрация',
+    cards: [
+      {
+        hours: '12:00',
+        title: 'Открытие\nфестиваля',
+        image: '/images/scene/card-1.png',
+      },
+      {
+        hours: '12:15–12:45',
+        title: 'Автограф-сессия\nс …',
+        image: '/images/scene/card-2.png',
+        artist: true,
+        registrationHref: '#',
+      },
+      {
+        hours: '12:45–13:00',
+        title: 'Викторины\nи розыгрыши',
+        image: '/images/scene/card-3.png',
+      },
+      {
+        hours: '13:00–13:15',
+        title: 'Шоу\nволейболистов',
+        image: '/images/scene/card-4-bg.png',
+        decor: { src: '/images/scene/card-4(1).png', width: 564, height: 536 },
+      },
+      {
+        hours: '13:15–13:45',
+        title: 'Автограф-сессия\nс …',
+        image: '/images/scene/card-5.png',
+        artist: true,
+        registrationHref: '#',
+      },
+      {
+        hours: '13:45–14:00',
+        title: 'Викторины\nи розыгрыши',
+        image: '/images/scene/card-6.png',
+      },
+      {
+        hours: '14:00–14:30',
+        title: 'Выступление\nгруппы PIZZA',
+        image: '/images/scene/card-7.png',
+        artist: true,
+      },
+      {
+        hours: '14:30–15:00',
+        title: 'Автограф-сессия\nс …',
+        image: '/images/scene/card-8.png',
+        artist: true,
+        registrationHref: '#',
+      },
+      {
+        hours: '15:00–15:15',
+        title: 'Викторины\nи розыгрыши',
+        image: '/images/scene/card-9.png',
+      },
+      {
+        hours: '15:15–15:30',
+        title: 'Шоу футболистов',
+        image: '/images/scene/card-10-bg.png',
+        decor: { src: '/images/scene/card-10-decor.png', width: 466, height: 436 },
+      },
+      {
+        hours: '15:30–16:00',
+        title: 'Награждение\nучастников',
+        image: '/images/scene/card-11.png',
+      },
+      {
+        hours: '16:00–16:30',
+        title: 'Выступление Мота',
+        image: '/images/scene/card-12.png',
+        artist: true,
+      },
+    ],
+  },
+  guests: {
+    title: 'Звёздные гости',
+    cards: [
+      {
+        name: 'Кирилл Кошарин',
+        description: 'Российский регбист, мастер спорта России',
+      },
+      {
+        name: 'Алина Загитова',
+        description: 'Российская фигуристка, олимпийская чемпионка',
+      },
+      {
+        name: 'Артём Дзюба',
+        description: 'Российский футболист, нападающий, лучший бомбардир в истории российского футбола',
+      },
+      {
+        name: 'Василий Артемьев',
+        description: 'Российский профессиональный регбист',
+      },
+      {
+        name: 'Илья Ковальчук',
+        description: 'Российский хоккеист, крайний нападающий, заслуженный мастер спорта России',
+      },
+      {
+        name: 'Антон Шунин',
+        description: 'Российский футболист, вратарь, бывший игрок московского «Динамо» и сборной России',
+      },
+    ],
+  },
   organizers: {
     title: 'Организаторы',
     logos: [
-      { src: '/images/logos/major-white.svg', alt: 'Проект Мэра Москвы', href: 'https://www.mos.ru/', width: 122, height: 60 },
-      { src: '/images/logos/winter-white.svg', alt: 'Зима в Москве', href: 'https://zima.mos.ru/', width: 126, height: 50 },
-      { src: '/images/logos/dep-white.svg', alt: 'Департамент спорта города Москвы', href: 'https://www.mos.ru/moskomsport/', width: 174, height: 60 },
-      { src: '/images/logos/mossport-white.svg', alt: 'Московский спорт', href: 'https://sport.mos.ru/', width: 166, height: 50 },
+      { src: '/images/logos/major.svg', alt: 'Проект Мэра Москвы', href: 'https://www.mos.ru/', width: 122, height: 60 },
+      { src: '/images/logos/winter.svg', alt: 'Зима в Москве', href: 'https://zima.mos.ru/', width: 126, height: 50 },
+      { src: '/images/logos/dep.svg', alt: 'Департамент спорта города Москвы', href: 'https://www.mos.ru/moskomsport/', width: 174, height: 60 },
+      { src: '/images/logos/mossport.svg', alt: 'Московский спорт', href: 'https://sport.mos.ru/', width: 166, height: 50 },
     ],
+  },
+  partners: {
+    title: 'Партнёры',
+    logos: [null, null, null, null],
   },
   faq: {
     title: 'Вопросы и ответы',
     images: {
-      decorRight: '/images/faq/decor.svg',
-      arrowDown: '/images/faq/arrow-down.svg',
-      arrowUp: '/images/faq/arrow-up.svg',
+      decorRight: '/images/faq/faq-decor.png',
+      arrow: '/images/faq/arrow.svg',
     },
     items: [
       {
         question: 'Нужно ли регистрироваться для посещения фестиваля?',
-        answer: 'Для входа на фестиваль регистрация не требуется. На отдельные активности может понадобиться предварительная запись. Рядом с ними в программе будет кнопка «Регистрация».',
+        answer: 'Для входа на фестиваль регистрация не требуется. На отдельные активности может понадобиться предварительная запись. Если она нужна, вы увидите кнопку «Регистрация».',
       },
       {
         question: 'Можно ли участвовать в спортивных активностях без подготовки?',
-        answer: 'Да, попробовать себя в зимних активностях могут все желающие. Условия участия в турнирах смотрите в программе фестиваля.',
+        answer: 'Для участия в открытых активностях специальная спортивная подготовка не нужна. Можно попробовать дриблинг, керлинг, футбольный дартс, лазерный тир и другие занятия.',
       },
       {
         question: 'Можно ли прийти на фестиваль с детьми?',
-        answer: 'Да. В детской зоне запланированы творческие мастер-классы и аквагрим.',
+        answer: 'Конечно, для детей работает теплая зона с творческими мастер-классами и аквагримом. Также можно посетить другие активности фестиваля, включая турниры и концерт.',
       },
       {
         question: 'Что взять с собой на фестиваль?',
-        answer: 'Одевайтесь по погоде. Для активностей на снегу пригодятся тёплая одежда, перчатки и нескользящая обувь.',
+        answer: 'Приходите в теплой и удобной одежде, подходящей для активного отдыха на улице, и обуви, в которой будет комфортно двигаться. Специальный спортивный инвентарь предоставляют организаторы.',
       },
       {
-        question: 'Что делать, если я опаздываю на активность, на которую записался?',
-        answer: 'По вопросам записи напишите организаторам на ano@mossport.ru.',
+        question: 'Что делать, если я опаздываю на зарегистрированную активность?',
+        answer: 'При опоздании забронированный слот аннулируется. Чтобы успеть отметиться и занять место, приезжайте на площадку за 15 минут до начала активности.',
       },
     ],
   },

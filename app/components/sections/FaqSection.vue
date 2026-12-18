@@ -1,7 +1,6 @@
 <script setup>
 import { ref } from 'vue'
 import Image from '~/components/ui/Image.vue'
-import Title from '~/components/ui/Title.vue'
 
 const props = defineProps({
   title: { type: String, required: true },
@@ -9,9 +8,8 @@ const props = defineProps({
   images: {
     type: Object,
     default: () => ({
-      decorRight: '/images/faq/decor.svg',
-      arrowDown: '/images/faq/arrow-down.svg',
-      arrowUp: '/images/faq/arrow-up.svg',
+      decorRight: '/images/faq/faq-decor.png',
+      arrow: '/images/faq/arrow.svg',
     }),
   },
 })
@@ -25,24 +23,23 @@ function toggle(index) {
 function isOpen(index) {
   return !!openState.value[index]
 }
-
 </script>
 
 <template>
   <section id="faq" class="faq" aria-labelledby="faq-title">
-    <Image
-      class="faq__decor"
-      :src="props.images.decorRight"
-      alt=""
-      :width="256"
-      :height="256"
-      aria-hidden="true"
-    />
-
-    <Container wide class="faq__container">
+    <Container wide>
       <div class="faq__inner">
-        <div class="faq__content-wrap">
-          <Title id="faq-title" tag="h2">{{ props.title }}</Title>
+        <Image
+          class="faq__decor"
+          :src="props.images.decorRight"
+          :width="1988"
+          :height="2284"
+          alt=""
+          aria-hidden="true"
+        />
+
+        <div class="faq__content">
+          <h2 id="faq-title" class="section-title faq__title">{{ props.title }}</h2>
 
           <div class="faq__accordion">
             <article
@@ -50,6 +47,7 @@ function isOpen(index) {
               :key="item.question"
               class="faq__item"
               :class="{ 'faq__item--open': isOpen(index) }"
+              @click="toggle(index)"
             >
               <button
                 :id="`faq-question-${index}`"
@@ -57,38 +55,40 @@ function isOpen(index) {
                 type="button"
                 :aria-expanded="isOpen(index)"
                 :aria-controls="`faq-content-${index}`"
-                @click="toggle(index)"
               >
                 <span class="faq__question">{{ item.question }}</span>
-                <span class="faq__icon" aria-hidden="true">
-                  <Image
-                    :src="isOpen(index) ? props.images.arrowUp : props.images.arrowDown"
-                    alt=""
-                    :width="38"
-                    :height="38"
-                  />
-                </span>
+                <Image
+                  class="faq__icon"
+                  :src="props.images.arrow"
+                  :width="38"
+                  :height="38"
+                  alt=""
+                  aria-hidden="true"
+                />
               </button>
 
               <div
-                v-if="isOpen(index)"
                 :id="`faq-content-${index}`"
                 class="faq__answer"
                 role="region"
                 :aria-labelledby="`faq-question-${index}`"
+                :inert="!isOpen(index)"
               >
-                <p v-if="typeof item.answer === 'string'">{{ item.answer }}</p>
-                <p v-else>
-                  <template v-for="(part, partIndex) in item.answer" :key="partIndex">
-                    <a
-                      v-if="part.href"
-                      :href="part.href"
-                      v-anchor
-                      @click.stop
-                      :target="part.href === '#map' ? null : '_blank'"
-                      :rel="part.href === '#map' ? null : 'noopener noreferrer'"
-                    >{{ part.text }}</a>
-                    <template v-else>{{ part.text }}</template>
+                <p class="faq__answer-text">
+                  <template v-if="typeof item.answer === 'string'">{{ item.answer }}</template>
+                  <template v-else>
+                    <template v-for="(part, partIndex) in item.answer" :key="partIndex">
+                      <a
+                        v-if="part.href"
+                        class="faq__answer-link"
+                        :href="part.href"
+                        v-anchor
+                        @click.stop
+                        :target="part.href === '#map' ? null : '_blank'"
+                        :rel="part.href === '#map' ? null : 'noopener noreferrer'"
+                      >{{ part.text }}</a>
+                      <template v-else>{{ part.text }}</template>
+                    </template>
                   </template>
                 </p>
               </div>
@@ -102,183 +102,204 @@ function isOpen(index) {
 
 <style lang="scss">
 .faq {
-  position: relative;
   isolation: isolate;
-  padding: 0 0 12rem;
-  overflow: visible;
-  background: $blue-50;
-  &__container {
-    position: relative;
-    z-index: 1;
-    overflow: visible;
-    @media (max-width: $laptop) {
-      width: 100%;
-      min-width: 0;
-      max-width: 100%;
-      padding: 0 4rem;
-      box-sizing: border-box;
-    }
-    @media (max-width: $tablet) {
-      padding: 0 2.8rem;
-    }
-    @media (max-width: $mobile) {
-      padding: 0 2rem;
-    }
-  }
+  overflow: hidden;
+  background-color: $lavender;
+
   &__inner {
-    padding-top: 12rem;
-    border-top: 0.1rem solid $blue-700;
+    position: relative;
+    padding-block: 6.8rem 12rem;
+
     @media (max-width: $tablet) {
-      padding-top: 9rem;
+      padding-block: 5.2rem 8rem;
     }
+
     @media (max-width: $mobile) {
-      padding-top: 7rem;
+      padding-block: 4.8rem 6rem;
     }
   }
-  &__content-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 4.4rem;
+
+  &__inner::before {
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    height: 0.1rem;
+    background-color: $festival-blue-500;
+    content: '';
+  }
+
+  &__decor {
+    position: absolute;
+    z-index: -1;
+    top: 1.8rem;
+    right: -81.2rem;
+    width: 99.4rem;
+    height: auto;
+    max-width: none;
+    pointer-events: none;
+
     @media (max-width: $tablet) {
-      gap: 4rem;
+      right: -51rem;
+      width: 64rem;
     }
+
     @media (max-width: $mobile) {
-      gap: 3.2rem;
+      right: -34rem;
+      width: 44rem;
     }
   }
+
+  &__content {
+    max-width: 99.6rem;
+    margin-inline: auto;
+  }
+
+  &__title.section-title {
+    font-size: 4rem;
+    letter-spacing: 0.124rem;
+
+    @media (max-width: $mobile) {
+      font-size: clamp(2.4rem, 7vw, 3.6rem);
+    }
+  }
+
   &__accordion {
+    margin-top: 4rem;
     padding: 0.4rem 4rem;
-    border: 0.1rem solid rgba($white, 0.28);
-    border-radius: 2rem;
-    background: $blue-500;
+    border-radius: 20px;
+    background-color: $white;
+
     @media (max-width: $tablet) {
       padding: 0.4rem 2.8rem;
     }
+
     @media (max-width: $mobile) {
-      padding: 0.4rem 1.8rem;
-      border-radius: 1.6rem;
+      margin-top: 2.4rem;
+      padding: 0.4rem 1.6rem;
+      border-radius: 16px;
     }
   }
+
   &__item {
-    border-bottom: 0.1rem solid rgba($white, 0.28);
-    &:last-child {
-      border-bottom: 0;
+    padding: 2.4rem 0;
+    cursor: pointer;
+
+    @media (max-width: $mobile) {
+      padding-block: 1.8rem;
     }
   }
+
+  &__item:not(:last-child) {
+    border-bottom: 0.1rem solid $festival-blue-300;
+  }
+
   &__toggler {
-    position: relative;
     display: flex;
     width: 100%;
-    min-height: 8.6rem;
+    min-height: 3.8rem;
     align-items: center;
-    box-sizing: border-box;
-    padding: 2.4rem 5.8rem 2.4rem 0;
+    justify-content: space-between;
+    padding: 0;
     border: 0;
-    background: transparent;
-    color: $white;
-    cursor: pointer;
+    background-color: transparent;
+    cursor: inherit;
     text-align: left;
-    &:focus-visible {
-      outline: 0.2rem solid $white;
-      outline-offset: 0.2rem;
-    }
-    @media (max-width: $tablet) {
-      min-height: 7.8rem;
-      padding: 2rem 5.8rem 2rem 0;
-    }
-    @media (max-width: $mobile) {
-      min-height: 6.8rem;
-      padding: 1.8rem 4.4rem 1.8rem 0;
-    }
   }
+
+  &__toggler:focus-visible {
+    outline: 0.2rem solid $blue-800;
+    outline-offset: 0.4rem;
+  }
+
   &__question {
-    display: block;
-    flex: 1 1 auto;
-    max-width: 69rem;
+    width: 75%;
+    color: $blue-800;
     font-family: $finlandica-text;
     font-size: 2.4rem;
+    font-style: normal;
     font-weight: 600;
-    letter-spacing: -0.026rem;
     line-height: 1.05;
-    @media (max-width: $tablet) {
-      font-size: 2rem;
-    }
-    @media (max-width: $mobile) {
-      font-size: 1.8rem;
-    }
-  }
-  &__icon {
-    position: absolute;
-    top: 50%;
-    right: 0;
-    display: inline-flex;
-    width: 3.8rem;
-    height: 3.8rem;
-    align-items: center;
-    justify-content: center;
-    transform: translateY(-50%);
-    img {
-      display: block;
-      width: 3.8rem;
-      height: 3.8rem;
-    }
-  }
-  &__answer {
-    position: relative;
-    z-index: 1;
-    padding: 0 0 2.4rem;
-    color: $blue-50;
-    font-family: $finlandica-text;
-    font-size: 1.6rem;
-    font-weight: 500;
-    line-height: 1.3;
-    margin-top: -2rem;
-    padding-right: 20rem;
-    p {
-      margin: 0;
-    }
-    a {
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: 0.2rem;
-    }
+    letter-spacing: -0.026rem;
 
     @media (max-width: $tablet) {
-      padding-right: 5rem;
+      width: 85%;
+      font-size: 2rem;
+      line-height: 1.15;
     }
+
     @media (max-width: $mobile) {
-      margin-top: -1.4rem;
-      padding-bottom: 1.8rem;
+      width: 82%;
       font-size: 1.6rem;
-      padding-right: 0;
+      font-weight: 700;
     }
   }
-  &__decor {
-    position: absolute;
-    z-index: 0;
-    right: 0;
-    bottom: 0;
-    width: 25.6rem;
-    height: 25.6rem;
-    max-width: none;
-    pointer-events: none;
+
+  &__icon {
+    flex-shrink: 0;
+    width: 3.8rem;
+    height: 3.8rem;
+    aspect-ratio: 1;
+    transform: rotate(-180deg);
+    transition: transform 300ms ease-in-out;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &__item--open &__icon {
+    transform: rotate(0deg);
+  }
+
+  &__answer {
+    display: grid;
+    grid-template-rows: 0fr;
+    width: 82%;
+    margin-top: 0;
+    opacity: 0;
+    color: $festival-blue-900;
+    font-family: $finlandica-text;
+    font-size: 1.6rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.3;
+    transition-property: grid-template-rows, margin-top, opacity;
+    transition-duration: 300ms;
+    transition-timing-function: ease-in-out;
+
+    @media (max-width: $tablet) {
+      font-size: 1.5rem;
+    }
+
     @media (max-width: $mobile) {
-      width: 18rem;
-      height: 18rem;
+      font-size: 1.4rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
     }
   }
-  @media (max-width: $tablet) {
-    padding-bottom: 11rem;
-  }
-  @media (max-width: $mobile) {
-    padding-bottom: 9rem;
-  }
-  &__icon,
-    &__icon img {
+
+  &__item--open &__answer {
+    grid-template-rows: 1fr;
+    margin-top: 0.4rem;
+    opacity: 1;
+
     @media (max-width: $mobile) {
-      width: 3.2rem;
-      height: 3.2rem;
+      margin-top: 1.2rem;
     }
+  }
+
+  &__answer-text {
+    min-height: 0;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  &__answer-link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
   }
 }
 </style>

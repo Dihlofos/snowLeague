@@ -10,7 +10,8 @@ function onScroll() {
 }
 
 onMounted(() => {
-  window.addEventListener('scroll', onScroll)
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
 })
 
 onUnmounted(() => {
@@ -21,7 +22,7 @@ onUnmounted(() => {
 <template>
   <header class="header" :class="{ 'header--scrolled': scrolled }">
     <Container wide class="header__container">
-      <Navigation :navigation="navigation" :ui="ui" />
+      <Navigation class="header__navigation" :navigation="navigation" :ui="ui" />
     </Container>
   </header>
 </template>
@@ -34,7 +35,7 @@ onUnmounted(() => {
   right: 0;
   z-index: 1020;
   background: transparent;
-  transition: padding 250ms ease;
+  transition: padding 300ms ease;
   padding: 2rem 0;
   pointer-events: none;
 
@@ -55,9 +56,27 @@ onUnmounted(() => {
   }
 
   &__container {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 0fr);
     align-items: center;
-    justify-content: flex-end;
+    transition: grid-template-columns 250ms ease;
+
+    @media (max-width: $tablet) {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &--scrolled &__container {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  &__navigation {
+    grid-column: 2;
   }
 }
 </style>

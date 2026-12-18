@@ -91,8 +91,6 @@ const props = defineProps({
     font-style: normal;
     font-weight: 500;
     line-height: 1.2;
-    text-box-trim: trim-both;
-    text-box-edge: cap text;
 
     @media (max-width: $mobile) {
       font-size: 1.8rem;
