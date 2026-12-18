@@ -22,78 +22,73 @@ function accept() {
 
 <template>
   <div v-show="isVisible" class="cookie-modal">
-    <div class="cookie-modal__text">
-      <p>{{ ui.cookieMessage }}</p>
-    </div>
+    <Container wide>
+      <div class="cookie-modal__panel">
+        <p class="cookie-modal__text">{{ ui.cookieMessage }}</p>
 
-    <button class="cookie-modal__close" @click="accept">
-      {{ ui.cookieAccept }}
-    </button>
+        <button class="cookie-modal__close" @click="accept">
+          {{ ui.cookieAccept }}
+        </button>
+      </div>
+    </Container>
   </div>
 </template>
 
 <style lang="scss" scoped>
 .cookie-modal {
   position: fixed;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
+  inset-inline: 0;
+  bottom: 4.4rem;
   z-index: 1000;
-  display: flex;
-  align-items: flex-start;
-  gap: 1.6rem;
-  background-color: $white;
-  color: $black;
-  padding: 1.6rem 2rem;
-  max-width: 48.6rem;
-  border-radius: 1rem;
+  pointer-events: none;
+
   @media (max-width: $tablet) {
-    max-width: 90%;
-    right: auto;
-    left: 50%;
-    transform: translateX(-50%);
+    bottom: 2rem;
   }
-  @media (max-width: $mobile) {
-    left: 1rem;
-    right: 1rem;
-    max-width: unset;
-    transform: none;
+
+  &__panel {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    margin-inline-start: auto;
+    max-width: 48.6rem;
+    padding: 1.6rem 2rem;
+    border-radius: 10px;
+    background-color: $white;
+    color: hsl(224.0625deg 17.8486% 27.3896%);
+    box-shadow: 0 0.4rem 0.8rem rgba($black, 0.16);
+    pointer-events: auto;
+
+    @media (max-width: $mobile) {
+      max-width: none;
+    }
   }
+
   &__close {
-    flex-grow: 0;
-    flex-shrink: 0;
+    flex: none;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: $blue-700;
+    height: 3.2rem;
+    background: $festival-blue-500;
     font-family: $finlandica-text;
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     font-weight: 600;
+    line-height: 1.1;
     color: $white;
-    border-radius: 3rem;
-    padding: 0.6rem 1.6rem;
+    border-radius: 30px;
+    padding: 0 1.6rem;
     border: none;
     cursor: pointer;
-    @media (max-width: $mobile) {
-      padding: 2rem;
-    }
   }
+
   &__text {
-    color: $black;
-    max-width: 37.4rem;
-    p {
-      color: $black;
-      font-family: $finlandica-text;
-      font-size: 1rem;
-      font-style: normal;
-      font-weight: 400;
-      line-height: 1.3;
-      margin: 0;
-      @media (max-width: $mobile) {
-        font-size: 1.4rem;
-        line-height: 1.1;
-      }
-    }
+    margin: 0;
+    font-family: $finlandica-text;
+    font-size: 1rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.27;
   }
 }
 </style>

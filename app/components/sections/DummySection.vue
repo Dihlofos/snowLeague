@@ -89,7 +89,7 @@ const props = defineProps({
       </div>
 
       <div class="dummy__meta">
-        <time class="dummy__date" :datetime="props.date.datetime">
+        <time :datetime="props.date.datetime">
           <span>{{ props.date.dayMonth }}</span>
           <span class="dummy__date-separator" aria-hidden="true"> | </span>
           <span class="dummy__date-year">{{ props.date.year }}</span>
@@ -419,10 +419,6 @@ const props = defineProps({
    @media (max-width: $mobile) {
       font-size: 1.8rem;
    }
-}
-
-.dummy__date {
-  font: inherit;
 }
 
 .dummy__date-separator {

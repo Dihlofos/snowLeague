@@ -1,12 +1,12 @@
 <script setup>
 import Image from '~/components/ui/Image.vue'
-import Title from '~/components/ui/Title.vue'
 
 const props = defineProps({
   title: { type: String, required: true },
   address: { type: Array, required: true },
+  directionsLabel: { type: String, required: true },
+  directionsHref: { type: String, required: true },
   routeLabel: { type: String, required: true },
-  routeHref: { type: String, required: true },
   stops: { type: Array, required: true },
   image: { type: String, required: true },
   imageAlt: { type: String, required: true },
@@ -15,51 +15,44 @@ const props = defineProps({
 
 <template>
   <section id="map" class="map-section" aria-labelledby="map-section-title">
-    <Image
-      class="map-section__decor"
-      src="/images/map/decor.svg"
-      alt=""
-      :width="256"
-      :height="256"
-      aria-hidden="true"
-    />
+    <Container wide>
+      <div class="map-section__layout">
+        <div>
+          <h2 id="map-section-title" class="section-title">{{ props.title }}</h2>
 
-    <Container wide class="map-section__container">
-      <div class="map-section__inner">
-        <div class="map-section__content">
-          <div class="map-section__intro">
-            <Title id="map-section-title" tag="h2">{{ props.title }}</Title>
-            <address class="map-section__address">
-              <p v-for="line in props.address" :key="line">{{ line }}</p>
-            </address>
+          <address class="map-section__address">
+            <span v-for="line in props.address" :key="line">{{ line }}</span>
+          </address>
+
+          <div class="map-section__actions">
             <a
-              class="map-section__route"
-              :href="props.routeHref"
+              class="map-section__action"
+              :href="props.directionsHref"
               target="_blank"
               rel="noopener noreferrer"
             >
-              {{ props.routeLabel }}
+              {{ props.directionsLabel }}
             </a>
+            <button type="button" class="map-section__action" disabled>
+              {{ props.routeLabel }}
+            </button>
           </div>
 
           <ol class="map-section__stops">
             <li v-for="(stop, index) in props.stops" :key="stop" class="map-section__stop">
               <span class="map-section__number">{{ index + 1 }}</span>
-              <span class="map-section__stop-name">{{ stop }}</span>
+              <span>{{ stop }}</span>
             </li>
           </ol>
         </div>
 
-        <div class="map-section__image-wrap">
-          <Image
-            class="map-section__image"
-            :src="props.image"
-            :alt="props.imageAlt"
-            :width="1174"
-            :height="1024"
-            loading="lazy"
-          />
-        </div>
+        <Image
+          class="map-section__image"
+          :src="props.image"
+          :alt="props.imageAlt"
+          :width="1176"
+          :height="1120"
+        />
       </div>
     </Container>
   </section>
@@ -67,186 +60,158 @@ const props = defineProps({
 
 <style lang="scss">
 .map-section {
-  position: relative;
-  padding: 0 0 12rem;
-  overflow: visible;
-  background: $blue-50;
-  &__container {
-    position: relative;
-    z-index: 1;
-    overflow: visible;
+  padding-bottom: 8.8rem;
+  background: $lavender;
+
+  @media (max-width: $tablet) {
+    padding-bottom: 6rem;
+  }
+
+  @media (max-width: $mobile) {
+    padding-bottom: 4.8rem;
+  }
+
+  &__layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 2.4rem;
+    padding-top: 6.1rem;
+
     @media (max-width: $tablet) {
-      width: 100%;
-      min-width: 0;
-      max-width: 100%;
-      padding: 0 2.8rem;
-      box-sizing: border-box;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.8rem;
+      padding-top: 4.8rem;
     }
+
     @media (max-width: $mobile) {
-      padding: 0 2rem;
+      padding-top: 3.2rem;
     }
   }
-  &__inner {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 4rem;
-    padding-top: 12rem;
-    border-top: 0.1rem solid $blue-700;
-    @media (max-width: $tablet) {
-      flex-direction: column;
-      gap: 4rem;
-      padding-top: 9rem;
-    }
-    @media (max-width: $mobile) {
-      gap: 3.2rem;
-      padding-top: 5rem;
-    }
-  }
-  &__content {
-    display: flex;
-    width: 38.4rem;
-    flex: 0 0 38.4rem;
-    flex-direction: column;
-    gap: 4.4rem;
-    @media (max-width: $tablet) {
-      width: 100%;
-      flex: 0 0 auto;
-    }
-    @media (max-width: $mobile) {
-      gap: 3.2rem;
-    }
-  }
-  &__intro {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2rem;
-  }
+
   &__address {
-    margin: 0;
-    color: $blue-900;
+    margin: 1.2rem 0 0;
+    color: $festival-blue-900;
     font-family: $finlandica-text;
     font-size: 1.6rem;
     font-style: normal;
-    font-weight: 500;
-    line-height: 1.1;
-    p {
-      margin: 0;
-    }
+    font-weight: 600;
+    line-height: 1.2;
   }
-  &__route {
+
+  &__address span {
+    display: block;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-top: 1.4rem;
+  }
+
+  &__action {
     display: inline-flex;
-    min-height: 4.4rem;
     align-items: center;
     justify-content: center;
-    padding: 1.2rem 2rem;
-    border: 0.1rem solid $blue-700;
-    border-radius: 10rem;
-    color: $blue-700;
+    padding: 1rem 2.2rem;
+    border: 0;
+    border-radius: 100px;
+    background: $white;
+    color: $festival-blue-500;
     font-family: $finlandica-text;
     font-size: 1.6rem;
+    font-style: normal;
     font-weight: 600;
     line-height: 1.1;
+    text-align: center;
     text-decoration: none;
     transition: background-color 150ms ease, color 150ms ease;
-    &:hover {
-      background: $blue-700;
-      color: $white;
-    }
-    &:focus-visible {
-      outline: 0.2rem solid $blue-700;
-      outline-offset: 0.3rem;
-    }
   }
+
+  &__action:any-link:hover {
+    background: $blue-800;
+    color: $white;
+  }
+
+  &__action:focus-visible {
+    outline: 0.2rem solid $blue-800;
+    outline-offset: 0.3rem;
+  }
+
   &__stops {
     display: flex;
     flex-direction: column;
-    gap: 1.6rem;
-    margin: 0;
+    gap: 0.4rem;
+    margin: 2.8rem 0 0;
     padding: 0;
     list-style: none;
+
     @media (max-width: $tablet) {
-      max-width: 48rem;
+      display: block;
+      column-count: 2;
+      column-gap: 2.4rem;
+    }
+
+    @media (max-width: $mobile) {
+      display: flex;
     }
   }
+
   &__stop {
     display: flex;
-    min-height: 6.4rem;
     align-items: center;
     gap: 1.6rem;
-    padding: 1.2rem 1.6rem;
-    border-radius: 4rem;
-    background: $white;
-    @media (max-width: $mobile) {
-      min-height: 5.6rem;
-      gap: 1.2rem;
-      padding: 0.8rem 1.2rem;
-      border-radius: 3rem;
-    }
-  }
-  &__number {
-    display: inline-flex;
-    width: 4rem;
-    height: 4rem;
-    flex: 0 0 4rem;
-    align-items: center;
-    justify-content: center;
-    border-radius: 2rem;
-    background: $blue-700;
-    color: $white;
-    font-family: $jost;
-    font-size: 2rem;
-    font-weight: 700;
-    letter-spacing: 0.072rem;
-    line-height: 1;
-  }
-  &__stop-name {
-    color: $blue-900;
+    color: $festival-blue-900;
     font-family: $finlandica-text;
-    font-size: 2rem;
+    font-size: 1.6rem;
+    font-style: normal;
     font-weight: 600;
     line-height: 1.1;
-    @media (max-width: $mobile) {
-      font-size: 1.8rem;
-    }
-  }
-  &__image-wrap {
-    width: 58.8rem;
-    flex: 0 1 58.8rem;
-    overflow: hidden;
-    border-radius: 2rem;
-    background: $blue-500;
+
     @media (max-width: $tablet) {
-      width: 100%;
-      max-width: 72rem;
-      flex: 0 0 auto;
-      align-self: center;
+      break-inside: avoid;
+      margin-block-end: 0.4rem;
+    }
+
+    @media (max-width: $mobile) {
+      margin-block-end: 0;
     }
   }
+
+  &__number {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 2.8rem;
+    height: 2.8rem;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background: $festival-blue-500;
+    color: $white;
+    font-family: $jost;
+    font-size: 1.4rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.05rem;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
   &__image {
     display: block;
     width: 100%;
     height: auto;
-  }
-  &__decor {
-    position: absolute;
-    z-index: 0;
-    bottom: 0;
-    left: 0;
-    width: 25.6rem;
-    height: 25.6rem;
-    pointer-events: none;
-    @media (max-width: $mobile) {
-      width: 18rem;
-      height: 18rem;
+    border-radius: 20px;
+    object-fit: contain;
+
+    @media (max-width: $tablet) {
+      max-width: 72rem;
+      margin-inline: auto;
     }
-  }
-  @media (max-width: $tablet) {
-    padding-bottom: 11rem;
-  }
-  @media (max-width: $mobile) {
-    padding-bottom: 9rem;
   }
 }
 </style>

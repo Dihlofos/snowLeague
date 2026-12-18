@@ -7,8 +7,9 @@ export default {
   },
   navigation: {
     navItems: [
-      { label: 'О событии', link: '#about-event' },
+      { label: 'О событии', link: '#about-event', active: true },
       { label: 'Карта', link: '#map' },
+      { label: 'Зоны и активности', link: '#zones' },
       { label: 'Организаторы', link: '#organizers' },
       { label: 'Вопросы и ответы', link: '#faq' },
       { label: 'Контакты', link: '#contact' },

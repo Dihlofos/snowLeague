@@ -1,23 +1,27 @@
+const festival = {
+  title: 'Снежная лига',
+  subtitle: 'Зимний спортивный фестиваль',
+  date: {
+    dayMonth: '24 января',
+    year: '2027',
+    datetime: '2027-01-24',
+  },
+  ageRating: '0+',
+  logos: [
+    { src: '/images/logos/major-white.svg', alt: 'Проект Мэра Москвы', href: 'https://www.mos.ru/', width: 123, height: 60 },
+    { src: '/images/logos/winter-white.svg', alt: 'Зима в Москве', href: 'https://zima.mos.ru/', width: 127, height: 50 },
+    { src: '/images/logos/dep-white.svg', alt: 'Департамент спорта города Москвы', href: 'https://www.mos.ru/moskomsport/', width: 174, height: 60 },
+    { src: '/images/logos/mossport-white.svg', alt: 'Московский спорт', href: 'https://sport.mos.ru/', width: 166, height: 50 },
+  ],
+  entry: {
+    label: 'Бесплатно',
+    address: ['Лужники'],
+  },
+}
+
 export default {
   dummy: {
-    title: 'Снежная лига',
-    subtitle: 'Зимний спортивный фестиваль',
-    date: {
-      dayMonth: '24 января',
-      year: '2027',
-      datetime: '2027-01-24',
-    },
-    ageRating: '0+',
-    logos: [
-      { src: '/images/logos/major-white.svg', alt: 'Проект Мэра Москвы', href: 'https://www.mos.ru/', width: 123, height: 60 },
-      { src: '/images/logos/winter-white.svg', alt: 'Зима в Москве', href: 'https://zima.mos.ru/', width: 127, height: 50 },
-      { src: '/images/logos/dep-white.svg', alt: 'Департамент спорта города Москвы', href: 'https://www.mos.ru/moskomsport/', width: 174, height: 60 },
-      { src: '/images/logos/mossport-white.svg', alt: 'Московский спорт', href: 'https://sport.mos.ru/', width: 166, height: 50 },
-    ],
-    entry: {
-      label: 'Бесплатно',
-      address: ['Лужники'],
-    },
+    ...festival,
     description: 'Скоро на сайте появится больше информации, расписание и подробности по всем активностям. Следите за обновлениями — будет интересно!',
     portal: {
       lead: 'С другими событиями вы можете ознакомиться на портале',
@@ -26,53 +30,95 @@ export default {
     },
   },
   hero: {
-    title: 'Снежная лига',
-    date: '24 января 2027',
-    portal: {
-      label: 'Больше спорта на sport.mos.ru',
-      href: 'https://sport.mos.ru/',
+    ...festival,
+    program: {
+      label: 'Смотреть программу',
+      href: '#about-event',
     },
-    ageRating: '0+',
-    logos: [
-      { src: '/images/logos/major.svg', alt: 'Проект Мэра Москвы', href: 'https://www.mos.ru/', width: 90, height: 44 },
-      { src: '/images/logos/winter.svg', alt: 'Зима в Москве', href: 'https://zima.mos.ru/', width: 111, height: 44 },
-      { src: '/images/logos/dep.svg', alt: 'Департамент спорта города Москвы', href: 'https://www.mos.ru/moskomsport/', width: 128, height: 44 },
-      { src: '/images/logos/mossport.svg', alt: 'Московский спорт', href: 'https://sport.mos.ru/', width: 146, height: 44 },
-    ],
-    entry: {
-      label: 'Вход бесплатный',
-      address: ['Лужники'],
+    portal: {
+      lead: 'Больше спорта на',
+      linkText: 'sport.mos.ru',
+      href: 'https://sport.mos.ru/',
     },
   },
   aboutEvent: {
     title: 'О фестивале',
+    description: 'Зимой у любимых видов спорта начинается новая жизнь. На фестивале «Снежная лига» привычные игры получают зимний формат и объединяют всех, кто не представляет свою жизнь без движения.',
     cards: [
       {
-        title: 'Турниры на снегу',
-        text: 'На фестивале пройдут турниры по зимнему футболу, регби и волейболу.',
+        title: 'Любительские турниры\nна снегу',
+        text: 'Регби, футбол и волейбол — за победу борются московские вузы и команды при поддержке городских федераций.',
+        background: '/images/about/card-1.png',
       },
       {
-        title: 'Звёздные гости',
-        text: 'Спортсмены встретятся с гостями, проведут мастер-классы и раздадут автографы.',
+        title: 'Мастер-классы и автограф-сессии',
+        text: 'Звёздные спортсмены проводят мастер-классы, общаются с гостями и раздают автографы.',
+        background: '/images/about/card-2.png',
+        dark: true,
       },
       {
         title: 'Зимние активности',
-        text: 'Гости смогут попробовать дриблинг, кёрлинг и футбольный дартс.',
+        text: 'Дриблинг, лазерный тир, футбольный дартс и кёрлинг — всё бесплатно, а попробовать может каждый.',
+        background: '/images/about/card-3.png',
+        dark: true,
       },
       {
-        title: 'Музыка и зона гастрономии',
-        text: 'В программе выступления PIZZA и Мота, розыгрыши и горячий чай из самовара.',
+        title: 'Музыка, подарки\nи зона гастрономии',
+        text: 'На сцене выступают PIZZA и МОТ, между выступлениями розыгрыши, а рядом зона\u00a0гастрономии и горячий чай из самовара.',
+        background: '/images/about/card-4.png',
       },
     ],
   },
   map: {
     title: 'Карта',
-    address: ['ОК «Лужники»', 'Каток, Южный спортивный центр', 'ул. Лужники д. 24 с.7'],
+    address: ['Москва, Лужники, Большая спортивная арена', 'ул. Лужники, 24, стр. 1'],
+    directionsLabel: 'Как добраться',
+    directionsHref: 'https://yandex.com/maps/org/bolshaya_sportivnaya_arena_luzhniki/1008544971/',
     routeLabel: 'Построить маршрут',
-    routeHref: 'https://yandex.ru/maps/-/CLdjrFzM',
-    stops: ['Регистрация участников', 'Павильон проката', 'Каток «Южный»'],
-    image: '/images/map/map.png',
-    imageAlt: 'Карта Южного спортивного центра в Лужниках с отметками площадок',
+    stops: [
+      'Сцена',
+      'Фотозона',
+      'Зимнее регби',
+      'Волейбол на снегу',
+      'Футбол на снегу',
+      'Детская зона',
+      'Активности для болельщиков',
+      'Киберзона',
+      'Футбольный дартс',
+      'Дриблинг',
+      'Кёрлинг',
+      'Настольный футбол и хоккей',
+      'Гастрозона',
+    ],
+    image: '/images/map/map.jpg',
+    imageAlt: 'Карта фестиваля на Большой спортивной арене «Лужники» с номерами зон',
+  },
+  zones: {
+    title: 'Зоны и активности',
+    cards: [
+      {
+        sport: 'football',
+        title: 'Зимний футбол',
+        hours: '12:00–15:30',
+        description: 'Турнир среди любителей',
+        image: { src: '/images/zones/football.png', width: 1017, height: 831 },
+      },
+      {
+        sport: 'rugby',
+        title: 'Зимнее регби',
+        hours: '12:00–15:30',
+        description: 'Кубок Москвы по регби на снегу',
+        detail: 'мужские и женские команды',
+        image: { src: '/images/zones/rugby.png', width: 626, height: 830 },
+      },
+      {
+        sport: 'volleyball',
+        title: 'Зимний волейбол',
+        hours: '12:00–15:30',
+        description: 'Турнир среди любителей',
+        image: { src: '/images/zones/volleyball.png', width: 2138, height: 954 },
+      },
+    ],
   },
   organizers: {
     title: 'Организаторы',

@@ -1,168 +1,235 @@
 <script setup>
 import Image from '~/components/ui/Image.vue'
-import Title from '~/components/ui/Title.vue'
 
 const props = defineProps({
   title: { type: String, required: true },
+  description: { type: String, required: true },
   cards: { type: Array, required: true },
 })
 </script>
 
 <template>
   <section id="about-event" class="about-event" aria-labelledby="about-event-title">
-    <Container wide class="about-event__container">
-      <Image
-        class="about-event__decor"
-        src="/images/about/decor.svg"
-        alt=""
-        :width="1014"
-        :height="973"
-        aria-hidden="true"
-      />
+    <div class="about-event__intro">
+      <Container wide class="about-event__intro-grid">
+        <h2 id="about-event-title" class="section-title about-event__title">{{ props.title }}</h2>
+        <p class="about-event__description">{{ props.description }}</p>
+      </Container>
+    </div>
 
-      <div class="about-event__content">
-        <div class="about-event__heading">
-          <Title id="about-event-title" tag="h2">{{ props.title }}</Title>
-        </div>
-
-        <div class="about-event__cards" aria-label="Преимущества мероприятия">
-          <article v-for="card in props.cards" :key="card.title" class="about-event__card">
+    <div class="about-event__cards-area">
+      <Container wide>
+        <ul class="about-event__cards" aria-label="Что ждёт гостей фестиваля">
+          <li
+            v-for="card in props.cards"
+            :key="card.background"
+            class="about-event__card"
+            :class="{ 'about-event__card--dark': card.dark }"
+          >
+            <div class="about-event__card-background" aria-hidden="true">
+              <Image
+                class="about-event__card-image"
+                :src="card.background"
+                alt=""
+                :width="1184"
+                :height="424"
+              />
+            </div>
             <h3 class="about-event__card-title">{{ card.title }}</h3>
             <p class="about-event__card-text">{{ card.text }}</p>
-          </article>
-        </div>
-      </div>
-    </Container>
+          </li>
+        </ul>
+      </Container>
+    </div>
   </section>
 </template>
 
 <style lang="scss">
 .about-event {
-  position: relative;
-  isolation: isolate;
-  padding: 12rem 0 16rem;
-  background: $blue-50;
-  color: $white;
-  overflow: hidden;
-  &__container {
-    position: relative;
-    overflow: visible;
+  background: $lavender;
+
+  &__intro {
+    padding-block: 8rem 6.2rem;
+
     @media (max-width: $tablet) {
-      width: 100%;
-      min-width: 0;
-      max-width: 100%;
-      padding: 0;
-      box-sizing: border-box;
+      padding-block: 6rem 4.8rem;
+    }
+
+    @media (max-width: $mobile) {
+      padding-block: 4.8rem 3.2rem;
     }
   }
-  &__decor {
-    position: absolute;
-    z-index: 0;
-    top: -20.3rem;
-    right: -18.3rem;
-    display: block;
-    width: 101.4rem;
-    height: 97.3rem;
-    max-width: none;
-    pointer-events: none;
+
+  &__intro-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 2.4rem;
+
     @media (max-width: $tablet) {
-      top: -5rem;
-      right: -7rem;
-      width: 82rem;
-      height: auto;
+      grid-template-columns: 1fr;
+    }
+
+    @media (max-width: $mobile) {
+      gap: 1.6rem;
     }
   }
-  &__content {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 4.4rem;
+
+  &__title.section-title {
+    margin: -1.7rem 0 0;
+
     @media (max-width: $tablet) {
-      gap: 4rem;
+      margin: 0;
     }
   }
+
+  &__description {
+    margin: 0;
+    color: $festival-blue-900;
+    font-family: $finlandica-text;
+    font-size: 2rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.2;
+    text-box-trim: trim-both;
+    text-box-edge: cap text;
+
+    @media (max-width: $mobile) {
+      font-size: 1.8rem;
+    }
+  }
+
+  &__cards-area {
+    padding-block: 8rem;
+    border-radius: 40px 40px 0 0;
+    background: $blue-800;
+
+    @media (max-width: $tablet) {
+      border-radius: 24px 24px 0 0;
+    }
+
+    @media (max-width: $mobile) {
+      padding-block: 5.6rem;
+      border-radius: 16px 16px 0 0;
+    }
+  }
+
   &__cards {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2.4rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
     @media (max-width: $tablet) {
+      --about-cards-gutter: 2.4rem;
       display: flex;
-      gap: 2rem;
-      padding: 0 2.8rem 0 0;
+      margin-inline: calc(-1 * var(--about-cards-gutter));
       overflow-x: auto;
       overscroll-behavior-x: contain;
       scrollbar-width: none;
-      -ms-overflow-style: none;
-      -webkit-overflow-scrolling: touch;
     }
+
     @media (max-width: $mobile) {
-      gap: 1.6rem;
-      padding-right: 2rem;
+      --about-cards-gutter: 2rem;
     }
   }
+
+  &__cards::-webkit-scrollbar {
+    display: none;
+  }
+
   &__card {
+    position: relative;
+    isolation: isolate;
     display: flex;
     min-width: 0;
-    min-height: 24rem;
+    min-height: 21.2rem;
     flex-direction: column;
-    padding: 2.8rem 2.4rem;
-    border-radius: 2rem;
-    background: $blue-700;
+    gap: 1.2rem;
+    padding: 2.4rem;
+    border-radius: 20px;
+    overflow: hidden;
+    background: $lavender;
+    color: $festival-blue-900;
+
     @media (max-width: $tablet) {
-      flex: 0 0 min(32rem, 78vw);
+      flex: 0 0 min(38rem, 78vw);
     }
+
     @media (max-width: $mobile) {
       flex-basis: min(31rem, 84vw);
+      padding: 2rem;
     }
   }
-  &__card-title {
-    margin: 0 0 1.2rem;
-    padding: 0 0 1.2rem;
-    border-bottom: 0.1rem solid $blue-50;
-    color: $white;
-    font-family: $jost;
-    font-size: 2.4rem;
-    font-weight: 700;
-    letter-spacing: 0.072rem;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-  &__card-text {
-    margin: 0;
-    padding: 0;
-    color: $white;
-    font-family: $finlandica-text;
-    font-size: 1.6rem;
-    font-weight: 500;
-    line-height: 1.1;
-  }
-  @media (max-width: $tablet) {
-    padding: 9rem 0 11rem;
-  }
-  &__heading {
-    @media (max-width: $tablet) {
-      padding: 0 2.8rem;
-    }
-    @media (max-width: $mobile) {
-      padding: 0 2rem;
-    }
-  }
-  &__cards::-webkit-scrollbar {
-    @media (max-width: $tablet) {
-      display: none;
-    }
-  }
+
   &__card:first-child {
     @media (max-width: $tablet) {
-      margin-left: 2.8rem;
-    }
-    @media (max-width: $mobile) {
-      margin-left: 2rem;
+      margin-inline-start: var(--about-cards-gutter);
     }
   }
-  @media (max-width: $mobile) {
-    padding: 7rem 0 9rem;
+
+  &__card:last-child {
+    @media (max-width: $tablet) {
+      margin-inline-end: var(--about-cards-gutter);
+    }
+  }
+
+  &__card--dark {
+    background: $blue-800;
+    color: $white;
+  }
+
+  &__card-background {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  &__card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__card-title {
+    margin: 0;
+    color: $blue-800;
+    font-family: $tektur;
+    font-size: 3.2rem;
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.072rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+    white-space: pre-line;
+
+    @media (max-width: $tablet) {
+      font-size: 2.8rem;
+    }
+
+    @media (max-width: $mobile) {
+      font-size: 2.4rem;
+    }
+  }
+
+  &__card--dark &__card-title {
+    color: inherit;
+  }
+
+  &__card-text {
+    margin: 0;
+    font-family: $finlandica-text;
+    font-size: 2rem;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1.19;
+
+    @media (max-width: $mobile) {
+      font-size: 1.8rem;
+    }
   }
 }
 </style>

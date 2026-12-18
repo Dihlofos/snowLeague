@@ -34,39 +34,55 @@ const props = defineProps({
 .logos {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 2.4rem;
-  width: 100%;
-  max-width: 58.7rem;
+  justify-content: flex-start;
+  gap: 4rem;
+  width: fit-content;
+  max-width: 100%;
   margin: 0;
   padding: 0;
   list-style: none;
+
+  @media (max-width: $mobile) {
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 51rem;
+    gap: 1rem;
+  }
+
   &__item {
     display: flex;
     flex: 0 1 auto;
     align-items: center;
     min-width: 0;
   }
+
   &__image {
     display: block;
     width: auto;
     max-width: 100%;
-    height: auto;
+    height: 3.6rem;
     object-fit: contain;
+
+    @media (max-width: $tablet) {
+      height: 3rem;
+    }
+
+    @media (max-width: $mobile) {
+      height: 2.3rem;
+    }
   }
+
   &__link {
     display: inline-flex;
     align-items: center;
+    min-width: 0;
     border-radius: 0.4rem;
-    &:focus-visible {
-      outline: 0.2rem solid $blue-700;
-      outline-offset: 0.3rem;
-    }
   }
-  @media (max-width: $mobile) {
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 1.4rem 2.4rem;
+
+  &__link:focus-visible {
+    outline: 0.2rem solid $white;
+    outline-offset: 0.3rem;
   }
 }
 </style>

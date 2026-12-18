@@ -1,3 +1,6 @@
+@use 'variables' as *;
+@use 'breakpoints' as *;
+
 // ══════════════════════════════════════════════════════════
 // @font-face — self-hosted project fonts
 // ══════════════════════════════════════════════════════════
@@ -60,4 +63,27 @@
   src: local("Tektur Bold"),
     url("../fonts/Tektur-Bold.woff2") format("woff2"),
     url("../fonts/Tektur-Bold.woff") format("woff");
+}
+
+.section-title {
+  margin: 0;
+  color: $blue-800;
+  font-family: $tektur;
+  font-size: 7.6rem;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+
+  @media (max-width: $tablet) {
+    font-size: 5.2rem;
+  }
+
+  @media (max-width: $mobile) {
+    font-size: clamp(3.2rem, 8vw, 5.2rem);
+  }
+
+  &--white {
+    color: $white;
+  }
 }

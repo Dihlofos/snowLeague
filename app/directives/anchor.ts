@@ -35,11 +35,18 @@ function createClickHandler(options: AnchorOptions) {
 
     mouseEvent.preventDefault()
 
+    const oldURL = window.location.href
     const opts = { ...DEFAULTS, ...options }
     smoothScroll.animateScroll(target, null, {
       speed: opts.speed,
       offset: opts.offset,
     })
+
+    // Smooth Scroll changes the hash with pushState, which does not emit hashchange.
+    const newURL = window.location.href
+    if (newURL !== oldURL) {
+      window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL, newURL }))
+    }
   }
 }
 

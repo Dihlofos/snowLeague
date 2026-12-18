@@ -20,10 +20,8 @@ onUnmounted(() => {
 
 <template>
   <header class="header" :class="{ 'header--scrolled': scrolled }">
-    <Container>
-      <div class="header__inner">
-        <Navigation :navigation="navigation" :ui="ui" />
-      </div>
+    <Container wide class="header__container">
+      <Navigation :navigation="navigation" :ui="ui" />
     </Container>
   </header>
 </template>
@@ -38,35 +36,28 @@ onUnmounted(() => {
   background: transparent;
   transition: padding 250ms ease;
   padding: 2rem 0;
+  pointer-events: none;
+
   @media (max-width: $tablet) {
-    background: transparent;
-    padding: 0;
+    padding: 1.2rem 0;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+
   &--scrolled {
     padding: 1rem 0;
+
     @media (max-width: $tablet) {
-      padding: 0;
-      backdrop-filter: none;
-      box-shadow: none;
+      padding: 1.2rem 0;
     }
   }
-  &__inner {
-    position: relative;
+
+  &__container {
     display: flex;
     align-items: center;
-    justify-content: center;
-    @media (max-width: $tablet) {
-      min-height: 0;
-    }
-  }
-  &__logo {
-    text-decoration: none;
-    color: $blue-900;
-    font-weight: 700;
-    font-size: 1.6rem;
-    &:hover {
-      color: $blue-700;
-    }
+    justify-content: flex-end;
   }
 }
 </style>
