@@ -56,6 +56,7 @@ function closeMobile() {
   &__toggle {
     display: none;
     border: none;
+    border-radius: 50%;
     background: transparent;
     cursor: pointer;
     padding: 0;
@@ -76,6 +77,10 @@ function closeMobile() {
     @media (max-width: $mobile) {
       right: 2rem;
     }
+  }
+
+  &__toggle[aria-expanded='false'] {
+    box-shadow: 0 0 0 0.1rem rgba($white, 0.55);
   }
 
   &__toggle:focus-visible {

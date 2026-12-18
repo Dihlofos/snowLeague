@@ -99,12 +99,23 @@ const props = defineProps({
       color: $white;
     }
   }
-  &--ghost {
-    background-color: transparent;
-    color: $blue-900;
-    &:hover:not(:disabled) {
-      background-color: $blue-100;
-    }
+  &--registration {
+    height: 4rem;
+    padding: 0 1.8rem;
+    border: 0;
+    border-radius: 100px;
+    background-color: $festival-red-100;
+    color: $white;
+    font-family: $finlandica-text;
+    font-size: 1.6rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  &--registration-light {
+    background-color: $white;
+    color: $blue-800;
   }
 }
 </style>
