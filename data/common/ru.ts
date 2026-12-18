@@ -1,3 +1,5 @@
+const policyHref = '/docs/policy.pdf'
+
 export default {
   site: {
     title: 'Снежная лига',
@@ -33,7 +35,7 @@ export default {
     docs: [
       { href: '/docs/reject_child.pdf', label: 'Согласие родителей на участие несовершеннолетнего' },
       { href: '/docs/reject.pdf', label: 'Согласие на участие и обработку персональных данных' },
-      { href: '/docs/policy.pdf', label: 'Политика конфиденциальности' },
+      { href: policyHref, label: 'Политика конфиденциальности' },
     ],
   },
   ui: {
@@ -41,7 +43,12 @@ export default {
     menu: 'Меню',
     openMenu: 'Открыть меню',
     closeMenu: 'Закрыть меню',
-    cookieMessage: 'Продолжая пользоваться сайтом, вы соглашаетесь с условиями обработки cookie-файлов. Это необходимо для качественной работы сайта. Если вы не согласны, установите специальные настройки в браузере.',
+    cookieMessage: {
+      beforeLink: 'Продолжая пользоваться сайтом, вы',
+      linkText: 'соглашаетесь с условиями обработки',
+      href: policyHref,
+      afterLink: 'cookie-файлов. Это необходимо для качественной работы сайта. Если вы не согласны, установите специальные настройки в браузере.',
+    },
     cookieAccept: 'Ок',
     sliderPrevious: 'Назад',
     sliderNext: 'Вперёд',

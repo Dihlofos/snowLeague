@@ -24,7 +24,16 @@ function accept() {
   <div v-show="isVisible" class="cookie-modal">
     <Container wide>
       <div class="cookie-modal__panel">
-        <p class="cookie-modal__text">{{ ui.cookieMessage }}</p>
+        <p class="cookie-modal__text">
+          {{ ui.cookieMessage.beforeLink }}
+          <a
+            class="cookie-modal__policy-link"
+            :href="ui.cookieMessage.href"
+            target="_blank"
+            rel="noopener noreferrer"
+          >{{ ui.cookieMessage.linkText }}</a>
+          {{ ui.cookieMessage.afterLink }}
+        </p>
 
         <button class="cookie-modal__close" @click="accept">
           {{ ui.cookieAccept }}
@@ -89,6 +98,11 @@ function accept() {
     font-style: normal;
     font-weight: 500;
     line-height: 1.27;
+  }
+
+  &__policy-link {
+    color: inherit;
+    text-decoration: underline;
   }
 }
 </style>
