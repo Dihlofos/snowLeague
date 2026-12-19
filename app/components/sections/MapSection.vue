@@ -33,9 +33,9 @@ const props = defineProps({
             >
               {{ props.directionsLabel }}
             </a>
-            <button type="button" class="map-section__action" disabled>
+            <!-- <button type="button" class="map-section__action" disabled>
               {{ props.routeLabel }}
-            </button>
+            </button> -->
           </div>
 
           <ol class="map-section__stops">
