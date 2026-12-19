@@ -106,7 +106,7 @@ const props = defineProps({
     outline-offset: -0.1rem;
 
     @media (max-width: $tablet) {
-      flex: 0 0 min(38.4rem, calc(100vw - 5.6rem));
+      flex: 0 0 min(38.4rem, calc(100vw - 8rem));
     }
   }
 
