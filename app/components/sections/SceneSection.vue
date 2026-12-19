@@ -94,6 +94,7 @@ const artworkHeight = 536
     @media (max-width: $mobile) {
       --scene-card-gap: 1.2rem;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15.4rem, calc((100% - var(--scene-card-gap)) / 2))), 1fr));
+      grid-auto-rows: 1fr;
       align-items: stretch;
       gap: var(--scene-card-gap);
       margin-top: 3.2rem;
@@ -121,13 +122,13 @@ const artworkHeight = 536
     }
 
     @media (max-width: $mobile) {
+      aspect-ratio: auto;
       padding: 1rem 0.8rem;
     }
   }
 
   &__card--artist {
     @media (max-width: $mobile) {
-      aspect-ratio: auto;
       padding: 0;
       background-color: $festival-red-100;
     }

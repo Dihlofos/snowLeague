@@ -33,7 +33,7 @@ export default {
     ...festival,
     program: {
       label: 'Смотреть программу',
-      href: '#about-event',
+      href: '#zones',
     },
     portal: {
       lead: 'Больше спорта на',

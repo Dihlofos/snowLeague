@@ -1,13 +1,17 @@
 <script setup>
 import { useEventListener, useScrollLock } from '@vueuse/core'
 
-defineProps({
+const props = defineProps({
   navigation: { type: Object, required: true },
   ui: { type: Object, required: true },
 })
+const route = useRoute()
 const mobileOpen = ref(false)
+const sectionLink = ref(null)
+const menu = useTemplateRef('menu')
 const menuToggle = useTemplateRef('menuToggle')
 const pageScrollLocked = useScrollLock(() => import.meta.client ? document.documentElement : null)
+const activeLink = computed(() => sectionLink.value ?? props.navigation.navItems.find(item => item.active)?.link)
 
 watch(mobileOpen, (isOpen) => {
   pageScrollLocked.value = isOpen
@@ -17,7 +21,33 @@ useEventListener('resize', () => {
   if (mobileOpen.value && menuToggle.value?.offsetWidth === 0) {
     closeMobile()
   }
+  updateActiveSection()
 })
+
+useEventListener('scroll', updateActiveSection, { passive: true })
+onMounted(updateActiveSection)
+watch(() => props.navigation.navItems, updateActiveSection, { flush: 'post' })
+
+function updateActiveSection() {
+  if (route.path !== '/' || !menu.value || menuToggle.value?.offsetWidth !== 0) {
+    sectionLink.value = null
+    return
+  }
+
+  const { clientHeight, scrollHeight, scrollTop } = document.documentElement
+  const remainingScroll = scrollHeight - clientHeight - scrollTop
+  // Near the end of the page, the footer can enter view without reaching the header.
+  const activationLine = Math.max(menu.value.getBoundingClientRect().bottom, clientHeight - remainingScroll)
+  const items = props.navigation.navItems
+  const current = items.findLast(({ link }) => {
+    if (!link.startsWith('#')) return false
+
+    const section = document.getElementById(link.slice(1))
+    return section && section.getBoundingClientRect().top <= activationLine
+  })
+
+  sectionLink.value = current?.link ?? items[0]?.link ?? null
+}
 
 function toggleMobile() {
   mobileOpen.value = !mobileOpen.value
@@ -29,7 +59,7 @@ function closeMobile() {
 </script>
 
 <template>
-  <nav class="nav" :class="{ 'nav--open': mobileOpen }" aria-label="Основная навигация">
+  <nav ref="menu" class="nav" :class="{ 'nav--open': mobileOpen }" aria-label="Основная навигация">
     <button ref="menuToggle" class="nav__toggle" type="button" @click="toggleMobile" :aria-label="mobileOpen ? ui.closeMenu : ui.openMenu" :aria-expanded="mobileOpen">
       <Image v-if="!mobileOpen" class="nav__icon" :src="navigation.images.burger" alt="" width="44" height="44" />
       <Image v-else class="nav__icon" :src="navigation.images.close" alt="" width="35" height="35" />
@@ -38,7 +68,7 @@ function closeMobile() {
     <div class="nav__overlay">
       <ul class="nav__list">
         <li v-for="item in navigation.navItems" :key="item.link" class="nav__item">
-          <a :href="item.link" class="nav__link" :class="{ 'nav__link--active': item.active }" :aria-current="item.active ? 'location' : undefined" v-anchor @click="closeMobile">
+          <a :href="item.link" class="nav__link" :class="{ 'nav__link--active': item.link === activeLink }" :aria-current="item.link === activeLink ? 'location' : undefined" v-anchor @click="closeMobile">
             {{ item.label }}
           </a>
         </li>

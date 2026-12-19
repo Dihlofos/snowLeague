@@ -25,9 +25,16 @@ export default {
   },
   footer: {
     contacts: [
-      { label: 'Общая почта', email: 'ano@mossport.ru' },
+      { label: 'По вопросам регистрации', email: 'ano@mossport.ru' },
       { label: 'Для СМИ', email: 'press@moscow.sport' },
     ],
+    accreditation: {
+      intro: 'Для аккредитации на событие отправьте письмо на электронный адрес со следующей информацией:',
+      requirements: [
+        'название СМИ и программы, планируемая дата выхода материала;',
+        'ФИО корреспондента / всех участников съемочной группы с контактными телефонами.',
+      ],
+    },
     socials: [
       { label: 'Telegram', icon: '/images/icons/tg.svg', href: 'https://t.me/MoscowSportOfficial' },
       { label: 'ВКонтакте', icon: '/images/icons/vk.svg', href: 'https://vk.com/moscowsportofficial' },
