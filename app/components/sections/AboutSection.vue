@@ -108,7 +108,7 @@ const props = defineProps({
 
     @media (max-width: $mobile) {
       padding-block: 5.6rem;
-      border-radius: 16px 16px 0 0;
+      border-radius: 0;
     }
   }
 
